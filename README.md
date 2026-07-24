@@ -53,6 +53,14 @@ cp .env.example .env
 # 打开 http://localhost:8080
 ```
 
+首次发布到 GitHub（本机已 `git init` 且完成首提交时）：
+
+```bash
+# 安装 GitHub CLI 后登录
+brew install gh && gh auth login
+gh repo create resume-agent --public --source=. --remote=origin --push
+```
+
 > 需要本机 Java 17+、Maven、Node 20（或使用项目 `./run.sh` 加载的本地工具链）。
 
 手动构建前端：
