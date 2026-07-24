@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        @page { size: A4; margin: 18mm 16mm; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-size: 11pt;
+            color: #1a1a1a;
+            line-height: 1.45;
+        }
+        h1 {
+            font-size: 20pt;
+            margin: 0 0 4px 0;
+            letter-spacing: 0.5px;
+        }
+        .meta {
+            color: #444;
+            font-size: 9.5pt;
+            margin-bottom: 10px;
+        }
+        .meta span { margin-right: 12px; }
+        h2 {
+            font-size: 12pt;
+            margin: 14px 0 6px 0;
+            padding-bottom: 3px;
+            border-bottom: 1.5px solid #222;
+        }
+        .summary { margin: 0 0 4px 0; }
+        .item { margin-bottom: 8px; }
+        .item-title {
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .item-sub {
+            color: #555;
+            font-size: 9.5pt;
+            margin-bottom: 2px;
+        }
+        ul {
+            margin: 2px 0 0 16px;
+            padding: 0;
+        }
+        li { margin-bottom: 2px; }
+        .skills { margin: 0; }
+    </style>
+</head>
+<body>
+<h1 th:text="${resume.fullName != null ? resume.fullName : '候选人'}">姓名</h1>
+<div class="meta">
+    <span th:if="${resume.phone != null}" th:text="${resume.phone}"></span>
+    <span th:if="${resume.email != null}" th:text="${resume.email}"></span>
+    <span th:if="${resume.city != null}" th:text="${resume.city}"></span>
+    <span th:if="${resume.currentTitle != null}" th:text="${resume.currentTitle}"></span>
+    <span th:if="${resume.yearsOfExperience != null}" th:text="|${resume.yearsOfExperience}年经验|"></span>
+</div>
+
+<div th:if="${resume.summary != null and !#strings.isEmpty(resume.summary)}">
+    <h2>个人总结</h2>
+    <p class="summary" th:text="${resume.summary}"></p>
+</div>
+
+<div th:if="${resume.skills != null and !resume.skills.isEmpty()}">
+    <h2>专业技能</h2>
+    <p class="skills" th:text="${#strings.listJoin(resume.skills, ' · ')}"></p>
+</div>
+
+<div th:if="${resume.workExperiences != null and !resume.workExperiences.isEmpty()}">
+    <h2>工作经历</h2>
+    <div class="item" th:each="work : ${resume.workExperiences}">
+        <div class="item-title"
+             th:text="|${work.company != null ? work.company : ''} · ${work.title != null ? work.title : ''}|">
+        </div>
+        <div class="item-sub"
+             th:text="|${work.startDate != null ? work.startDate : ''} - ${work.endDate != null ? work.endDate : ''}|">
+        </div>
+        <ul th:if="${work.highlights != null and !work.highlights.isEmpty()}">
+            <li th:each="h : ${work.highlights}" th:text="${h}"></li>
+        </ul>
+    </div>
+</div>
+
+<div th:if="${resume.projects != null and !resume.projects.isEmpty()}">
+    <h2>项目经历</h2>
+    <div class="item" th:each="p : ${resume.projects}">
+        <div class="item-title"
+             th:text="|${p.name != null ? p.name : ''} · ${p.role != null ? p.role : ''}|">
+        </div>
+        <div class="item-sub" th:if="${p.period != null}" th:text="${p.period}"></div>
+        <p th:if="${p.description != null}" th:text="${p.description}"></p>
+        <ul th:if="${p.achievements != null and !p.achievements.isEmpty()}">
+            <li th:each="a : ${p.achievements}" th:text="${a}"></li>
+        </ul>
+        <div class="item-sub" th:if="${p.techStack != null and !p.techStack.isEmpty()}"
+             th:text="|技术栈：${#strings.listJoin(p.techStack, ', ')}|"></div>
+    </div>
+</div>
+
+<div th:if="${resume.education != null and !resume.education.isEmpty()}">
+    <h2>教育经历</h2>
+    <div class="item" th:each="edu : ${resume.education}">
+        <div class="item-title"
+             th:text="|${edu.school != null ? edu.school : ''} · ${edu.degree != null ? edu.degree : ''} · ${edu.major != null ? edu.major : ''}|">
+        </div>
+        <div class="item-sub"
+             th:text="|${edu.startDate != null ? edu.startDate : ''} - ${edu.endDate != null ? edu.endDate : ''}|">
+        </div>
+    </div>
+</div>
+
+<div th:if="${resume.certificates != null and !resume.certificates.isEmpty()}">
+    <h2>证书</h2>
+    <p th:text="${#strings.listJoin(resume.certificates, ' · ')}"></p>
+</div>
+</body>
+</html>

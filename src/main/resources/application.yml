@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: resume-agent
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    cache: false
+  ai:
+    openai:
+      # Kimi：实际请求 https://api.moonshot.cn/v1/chat/completions
+      api-key: ${LLM_API_KEY:sk-placeholder}
+      base-url: ${LLM_BASE_URL:https://api.moonshot.cn}
+      chat:
+        options:
+          model: ${LLM_MODEL:kimi-k2.7-code-highspeed}
+          # k2.7-code 系列 temperature 固定 1.0（拦截器会按模型校正）
+          temperature: 1.0
+        completions-path: /v1/chat/completions
+
+app:
+  storage:
+    upload-dir: ${UPLOAD_DIR:./data/uploads}
+    pdf-dir: ${PDF_DIR:./data/pdfs}
+  search:
+    tavily-api-key: ${TAVILY_API_KEY:}
+    tavily-base-url: https://api.tavily.com
+    max-results: 6
+  llm:
+    # auto：按模型名自动适配；也可强制 enabled / disabled / omit
+    thinking-mode: ${LLM_THINKING_MODE:auto}
+    # 留空则按模型自动；需要时再写死，如 1.0 / 0.6
+    temperature: ${LLM_TEMPERATURE:}
+    top-p: ${LLM_TOP_P:}
+  agent:
+    max-history: 40
+    # 单次对话内工具调用最大轮次（防止无限 tool loop；约等于额外 LLM 请求次数上限）
+    max-tool-rounds: ${AGENT_MAX_TOOL_ROUNDS:8}
+    resume-page-size: A4
+
+logging:
+  level:
+    root: INFO
+    com.jianli.resumeagent: DEBUG
+    org.springframework.ai: DEBUG
+  # 详细格式与文件滚动见 logback-spring.xml；可用 LOG_FILE 覆盖路径

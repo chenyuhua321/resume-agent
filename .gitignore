@@ -1,0 +1,35 @@
+# 构建产物与本地工具
+.idea/
+.tools/
+target/
+*.class
+*.iml
+.DS_Store
+
+# 密钥与本地环境（绝对不要提交）
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+secrets/
+
+# 用户上传的简历 / 导出文件 / 日志（含个人信息）
+data/
+logs/
+*.log
+
+# 前端
+frontend/node_modules/
+frontend/dist/
+
+# 字体二进制（体积大，自行放置）
+src/main/resources/fonts/*.ttf
+src/main/resources/fonts/*.otf
+!src/main/resources/fonts/.gitkeep
+
+# 临时脚本产物
+ExtractPdf.java
+ExtractPdf.class
+/tmp/
